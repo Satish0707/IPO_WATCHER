@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IPO Watcher</title>
 
   <style>
     :root {
       --primary: #4f46e5;
       --primary-dark: #3730a3;
-      --purple: #7c3aed;
-      --dark: #111827;
+      --bg: #f5f7fb;
+      --card: #ffffff;
       --text: #172033;
       --muted: #6b7280;
-      --bg: #f5f7fb;
-      --white: #fff;
       --border: #e5e7eb;
       --green: #15803d;
       --green-bg: #dcfce7;
@@ -28,11 +26,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Arial, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     body {
@@ -40,13 +34,10 @@
       color: var(--text);
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
     button,
-    input {
+    input,
+    textarea,
+    select {
       font: inherit;
     }
 
@@ -54,243 +45,242 @@
       cursor: pointer;
     }
 
-    .container {
-      width: min(1180px, 92%);
-      margin: auto;
-    }
-
     .hidden {
       display: none !important;
     }
 
-    /* Navbar */
+    /* Authentication */
 
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, .95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #eef0f4;
-    }
-
-    .nav-inner {
-      min-height: 72px;
+    .auth-wrapper {
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      color: var(--primary);
-      font-size: 25px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      color: #4b5563;
-      font-size: 14px;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .nav-buttons {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
       justify-content: center;
       align-items: center;
-      border: none;
-      border-radius: 9px;
-      padding: 11px 18px;
-      font-weight: bold;
-    }
-
-    .btn-primary {
-      color: white;
-      background: var(--primary);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      background: white;
-    }
-
-    .mobile-button {
-      display: none;
-      border: none;
-      background: transparent;
-      font-size: 26px;
-    }
-
-    /* Hero */
-
-    .hero {
-      padding: 90px 0 75px;
-      background:
-        radial-gradient(circle at 10% 10%, #e0e7ff, transparent 30%),
-        radial-gradient(circle at 90% 20%, #ede9fe, transparent 30%),
-        white;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .hero-content h1 {
-      font-size: clamp(38px, 5vw, 63px);
-      line-height: 1.08;
-      letter-spacing: -2px;
-    }
-
-    .hero-content h1 span {
-      color: var(--primary);
-    }
-
-    .hero-content p {
-      max-width: 600px;
-      margin: 22px 0 28px;
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 17px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-note {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 18px;
-    }
-
-    .preview {
       padding: 20px;
-      border: 1px solid #e7e9ff;
-      border-radius: 22px;
-      background: white;
-      box-shadow: 0 25px 65px rgba(79, 70, 229, .18);
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
     }
 
-    .preview-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 32px;
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand {
+      color: var(--primary);
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .auth-card h2 {
       margin-bottom: 18px;
     }
 
-    .preview-title {
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label,
+    .profile-form label {
+      display: block;
+      font-size: 14px;
       font-weight: bold;
-      font-size: 18px;
+      margin-bottom: 7px;
     }
 
-    .live {
-      color: var(--green);
-      font-size: 12px;
-    }
-
-    .preview-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .preview-stat {
-      padding: 13px 10px;
-      border-radius: 10px;
-      background: #f8fafc;
-    }
-
-    .preview-stat small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .preview-stat strong {
-      display: block;
-      font-size: 22px;
-      margin-top: 7px;
-    }
-
-    .preview-list {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .preview-row {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr .8fr;
-      gap: 8px;
+    .form-group input,
+    .profile-form input,
+    .settings-form input {
+      width: 100%;
       padding: 13px;
-      font-size: 12px;
-      border-bottom: 1px solid #eef0f4;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
     }
 
-    .preview-row:last-child {
-      border-bottom: none;
+    .form-group input:focus,
+    .profile-form input:focus {
+      border-color: var(--primary);
     }
 
-    /* Section */
-
-    .section {
-      padding: 75px 0;
+    .primary-btn {
+      width: 100%;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+      transition: 0.2s;
     }
 
-    .section-title {
-      max-width: 650px;
-      margin: auto auto 35px;
-      text-align: center;
+    .primary-btn:hover {
+      background: var(--primary-dark);
     }
 
-    .section-title h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      margin-bottom: 12px;
+    .outline-btn {
+      border: 1px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-weight: bold;
     }
 
-    .section-title p {
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .switch-text {
       color: var(--muted);
-      line-height: 1.6;
+      margin-top: 18px;
+      font-size: 14px;
     }
 
-    /* IPO section */
-
-    .ipo-section {
-      background: var(--bg);
+    .error-message {
+      min-height: 22px;
+      color: var(--red);
+      margin-top: 12px;
+      font-size: 13px;
     }
 
-    .ipo-toolbar {
+    .success-message {
+      color: var(--green);
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    /* Layout */
+
+    .app-layout {
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      padding: 25px 15px;
+      background: #111827;
+      color: white;
+      z-index: 5;
+    }
+
+    .sidebar .brand {
+      color: #a5b4fc;
+      padding: 0 12px 30px;
+      font-size: 24px;
+    }
+
+    .nav-button {
+      width: 100%;
+      display: block;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 7px;
+      text-align: left;
+      background: transparent;
+      color: #cbd5e1;
+    }
+
+    .nav-button:hover,
+    .nav-button.active {
+      color: white;
+      background: #29344d;
+    }
+
+    .logout-button {
+      position: absolute;
+      left: 25px;
+      bottom: 25px;
+      border: none;
+      background: transparent;
+      color: #fecaca;
+      font-weight: bold;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 28px;
+    }
+
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 15px;
+      margin-bottom: 28px;
     }
 
-    .search {
+    .topbar h1 {
+      font-size: 28px;
+    }
+
+    .user-pill {
+      padding: 10px 15px;
+      background: white;
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Dashboard */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card,
+    .content-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 21px;
+    }
+
+    .stat-card small {
+      color: var(--muted);
+    }
+
+    .stat-card h2 {
+      font-size: 30px;
+      margin-top: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
       flex: 1;
       padding: 13px;
       border: 1px solid var(--border);
@@ -301,218 +291,192 @@
 
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .tab {
+    .tab-button {
       border: none;
-      padding: 11px 16px;
       border-radius: 9px;
+      padding: 11px 20px;
       background: #e5e7eb;
       color: #4b5563;
       font-weight: bold;
     }
 
-    .tab.active {
-      color: white;
+    .tab-button.active {
       background: var(--primary);
+      color: white;
     }
 
-    .ipo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+    /* Table */
 
-    .ipo-card {
-      padding: 20px;
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: white;
-      transition: .2s;
     }
 
-    .ipo-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, .08);
+    table {
+      width: 100%;
+      min-width: 850px;
+      border-collapse: collapse;
     }
 
-    .ipo-card h3 {
-      margin-bottom: 8px;
+    th,
+    td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #eef0f4;
+      vertical-align: middle;
     }
 
-    .ipo-symbol {
+    th {
       color: var(--muted);
       font-size: 12px;
-      margin-bottom: 16px;
+      text-transform: uppercase;
     }
 
-    .ipo-info {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
+    td {
+      font-size: 14px;
     }
 
-    .info-item {
-      padding: 10px;
-      border-radius: 9px;
-      background: #f8fafc;
+    tr:last-child td {
+      border-bottom: none;
     }
 
-    .info-item small {
-      display: block;
+    .company-name {
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .symbol {
       color: var(--muted);
-      font-size: 11px;
-      margin-bottom: 5px;
-    }
-
-    .info-item strong {
-      font-size: 13px;
-    }
-
-    .ipo-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 17px;
+      font-size: 12px;
+      margin-top: 4px;
     }
 
     .status {
       display: inline-block;
       padding: 6px 10px;
       border-radius: 20px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .open {
-      color: var(--green);
-      background: var(--green-bg);
-    }
-
-    .upcoming {
-      color: var(--yellow);
-      background: var(--yellow-bg);
-    }
-
-    .closed {
-      color: var(--red);
-      background: var(--red-bg);
-    }
-
-    .details-button {
-      border: none;
-      padding: 9px 12px;
-      border-radius: 8px;
-      color: var(--primary);
-      background: #eef2ff;
       font-size: 12px;
       font-weight: bold;
     }
 
-    .loading,
-    .empty {
-      grid-column: 1 / -1;
-      padding: 35px;
-      text-align: center;
-      color: var(--muted);
+    .status-open {
+      color: var(--green);
+      background: var(--green-bg);
     }
 
-    /* Features */
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    .status-upcoming {
+      color: var(--yellow);
+      background: var(--yellow-bg);
     }
 
-    .feature {
-      padding: 25px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: white;
+    .status-closed {
+      color: var(--red);
+      background: var(--red-bg);
     }
 
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
+    .details-button,
+    .favorite-button {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 10px;
       background: #eef2ff;
       color: var(--primary);
-      font-size: 23px;
-      margin-bottom: 15px;
-    }
-
-    .feature h3 {
-      margin-bottom: 9px;
-    }
-
-    .feature p {
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    /* CTA */
-
-    .cta {
-      padding: 70px 0;
-      color: white;
-      background: var(--dark);
-    }
-
-    .cta-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .cta h2 {
-      font-size: 36px;
-      margin-bottom: 10px;
-    }
-
-    .cta p {
-      color: #cbd5e1;
-    }
-
-    /* Footer */
-
-    footer {
-      padding: 30px 0;
-      color: #cbd5e1;
-      background: #0b1120;
-    }
-
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .footer-logo {
-      color: #a5b4fc;
-      font-size: 20px;
+      font-size: 12px;
       font-weight: bold;
+      margin-right: 5px;
     }
 
-    .footer-links {
-      display: flex;
-      gap: 20px;
+    .favorite-button.saved {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--muted);
+      padding: 25px;
+    }
+
+    /* IPO Cards */
+
+    .ipo-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .ipo-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .ipo-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .ipo-card p {
+      color: var(--muted);
+      margin-bottom: 8px;
       font-size: 14px;
     }
 
-    .copyright {
-      padding-top: 18px;
-      margin-top: 20px;
-      border-top: 1px solid #1f2937;
-      text-align: center;
-      color: #94a3b8;
-      font-size: 13px;
+    .ipo-card .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    /* Profile and Settings */
+
+    .form-card {
+      max-width: 650px;
+    }
+
+    .profile-form input {
+      margin-bottom: 17px;
+    }
+
+    .settings-form {
+      max-width: 650px;
+    }
+
+    .setting-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-item label {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .setting-item input {
+      width: auto;
+    }
+
+    .app-info-list {
+      list-style: none;
+      margin-top: 18px;
+    }
+
+    .app-info-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
     }
 
     /* Modal */
@@ -520,37 +484,39 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 20;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 20px;
-      background: rgba(15, 23, 42, .7);
+      background: rgba(15, 23, 42, 0.65);
     }
 
     .modal {
-      width: min(900px, 100%);
+      width: 100%;
+      max-width: 850px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 25px;
-      border-radius: 18px;
       background: white;
+      border-radius: 18px;
+      padding: 25px;
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 15px;
       margin-bottom: 18px;
     }
 
-    .close {
+    .close-modal {
+      border: none;
+      background: #f3f4f6;
+      border-radius: 50%;
       width: 35px;
       height: 35px;
-      border: none;
-      border-radius: 50%;
-      background: #f3f4f6;
-      font-size: 22px;
+      font-size: 20px;
     }
 
     .detail-grid {
@@ -560,104 +526,92 @@
       margin: 20px 0;
     }
 
-    .detail {
-      padding: 13px;
-      border-radius: 10px;
+    .detail-item {
+      padding: 14px;
       background: #f8fafc;
+      border-radius: 10px;
     }
 
-    .detail small {
+    .detail-item small {
       display: block;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .about {
+    .detail-description {
       white-space: pre-line;
+      line-height: 1.6;
       color: #374151;
-      line-height: 1.65;
     }
 
-    @media (max-width: 950px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
+    /* Responsive */
+
+    @media (max-width: 1000px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .hero-content {
+      .ipo-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .sidebar {
+        width: 70px;
+        padding: 18px 8px;
+      }
+
+      .sidebar .brand {
+        font-size: 0;
+        padding-left: 10px;
+      }
+
+      .sidebar .brand:first-letter {
+        font-size: 24px;
+      }
+
+      .nav-button {
+        font-size: 0;
         text-align: center;
       }
 
-      .hero-content p {
-        margin-left: auto;
-        margin-right: auto;
+      .nav-button:first-letter {
+        font-size: 20px;
       }
 
-      .hero-buttons {
-        justify-content: center;
+      .logout-button {
+        left: 22px;
+        font-size: 0;
       }
 
-      .ipo-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .logout-button:first-letter {
+        font-size: 20px;
       }
 
-      .features {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 700px) {
-      .nav-links,
-      .nav-buttons {
-        display: none;
+      .main-content {
+        margin-left: 70px;
+        padding: 18px;
       }
 
-      .mobile-button {
-        display: block;
-      }
-
-      .nav-inner.open {
-        flex-wrap: wrap;
-        padding-bottom: 16px;
-      }
-
-      .nav-inner.open .nav-links,
-      .nav-inner.open .nav-buttons {
-        display: flex;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-      }
-
-      .hero {
-        padding: 60px 0;
-      }
-
-      .preview-stats {
-        grid-template-columns: 1fr;
-      }
-
-      .ipo-toolbar {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .tabs {
-        width: 100%;
-      }
-
-      .tab {
-        flex: 1;
-      }
-
-      .ipo-grid,
-      .features {
-        grid-template-columns: 1fr;
-      }
-
-      .cta-inner,
-      .footer-top {
+      .topbar {
         align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topbar h1 {
+        font-size: 23px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ipo-card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-row {
         flex-direction: column;
       }
 
@@ -670,293 +624,392 @@
 
 <body>
 
-  <!-- Navbar -->
-  <header class="navbar">
-    <div id="navInner" class="container nav-inner">
+  <!-- Login/Register Section -->
+  <section id="authSection" class="auth-wrapper">
+    <div class="auth-card">
 
-      <a href="#home" class="logo">
-        ◉ IPO Watcher
-      </a>
+      <div class="brand">◉ IPO Watcher</div>
+      <p class="subtitle">Track Every IPO, Every Time.</p>
 
-      <nav class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#ipo-section">IPOs</a>
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-      </nav>
+      <!-- Login -->
+      <div id="loginBox">
+        <h2>Welcome Back</h2>
 
-      <div class="nav-buttons">
-        <a href="login.html" class="btn btn-outline">
-          Login
-        </a>
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Email</label>
+            <input
+              id="loginEmail"
+              type="email"
+              placeholder="Enter email"
+              required
+            />
+          </div>
 
-        <a href="login.html" class="btn btn-primary">
-          Register
-        </a>
-      </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              id="loginPassword"
+              type="password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
 
-      <button id="mobileButton" class="mobile-button">
-        ☰
-      </button>
-    </div>
-  </header>
+          <button class="primary-btn" type="submit">
+            Login
+          </button>
+        </form>
 
-
-  <!-- Hero -->
-  <section id="home" class="hero">
-    <div class="container hero-grid">
-
-      <div class="hero-content">
-        <h1>
-          Track Every IPO,
-          <span>Every Time.</span>
-        </h1>
-
-        <p>
-          IPO Watcher पर Mainboard और SME IPOs की पूरी जानकारी देखें।
-          Price band, lot size, issue size, dates, rating और company analysis
-          login से पहले भी उपलब्ध है।
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#ipo-section" class="btn btn-primary">
-            Explore IPOs
-          </a>
-
-          <a href="login.html" class="btn btn-outline">
-            Login to Dashboard
-          </a>
-        </div>
-
-        <p class="hero-note">
-          ✓ Mainboard IPOs &nbsp;&nbsp;
-          ✓ SME IPOs &nbsp;&nbsp;
-          ✓ Detailed IPO Analysis
+        <p class="switch-text">
+          New user?
+          <button id="showRegister" class="link-btn">
+            Create account
+          </button>
         </p>
       </div>
 
+      <!-- Registration -->
+      <div id="registerBox" class="hidden">
+        <h2>Create Account</h2>
 
-      <div class="preview">
-        <div class="preview-header">
-          <div class="preview-title">IPO Overview</div>
-          <div class="live">● Live Data</div>
-        </div>
-
-        <div class="preview-stats">
-          <div class="preview-stat">
-            <small>Total IPOs</small>
-            <strong id="heroTotal">-</strong>
+        <form id="registerForm">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input
+              id="registerName"
+              type="text"
+              placeholder="Enter full name"
+              required
+            />
           </div>
 
-          <div class="preview-stat">
-            <small>Open IPOs</small>
-            <strong id="heroOpen">-</strong>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input
+              id="registerMobile"
+              type="text"
+              placeholder="Enter mobile number"
+              required
+            />
           </div>
 
-          <div class="preview-stat">
-            <small>SME IPOs</small>
-            <strong id="heroSme">-</strong>
-          </div>
-        </div>
-
-        <div class="preview-list">
-          <div class="preview-row">
-            <strong>Company</strong>
-            <strong>Price</strong>
-            <strong>Status</strong>
+          <div class="form-group">
+            <label>Email</label>
+            <input
+              id="registerEmail"
+              type="email"
+              placeholder="Enter email"
+              required
+            />
           </div>
 
-          <div id="previewRows">
-            <div class="preview-row">
-              <span>Loading...</span>
-              <span>-</span>
-              <span>-</span>
-            </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              id="registerPassword"
+              type="password"
+              placeholder="Minimum 6 characters"
+              minlength="6"
+              required
+            />
           </div>
-        </div>
+
+          <button class="primary-btn" type="submit">
+            Register
+          </button>
+        </form>
+
+        <p class="switch-text">
+          Already registered?
+          <button id="showLogin" class="link-btn">
+            Login
+          </button>
+        </p>
       </div>
 
+      <div id="authMessage" class="error-message"></div>
     </div>
   </section>
 
 
-  <!-- IPO Section -->
-  <section id="ipo-section" class="section ipo-section">
-    <div class="container">
+  <!-- Main App -->
+  <section id="appSection" class="app-layout hidden">
 
-      <div class="section-title">
-        <h2>Latest IPOs</h2>
-        <p>
-          Login से पहले Mainboard और SME IPOs की पूरी details देखें।
-        </p>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">◉ IPO Watcher</div>
+
+      <nav>
+        <button
+          class="nav-button active"
+          data-page="dashboard"
+        >
+          ▣ Dashboard
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="ipos"
+        >
+          ▤ IPOs
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="favorites"
+        >
+          ★ Favorites
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="profile"
+        >
+          ♙ Profile
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="settings"
+        >
+          ⚙ Settings
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="about"
+        >
+          ⓘ About
+        </button>
+      </nav>
+
+      <button id="logoutButton" class="logout-button">
+        ↪ Logout
+      </button>
+    </aside>
+
+
+    <!-- Content -->
+    <main class="main-content">
+
+      <div class="topbar">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div id="userEmail" class="user-pill"></div>
       </div>
 
-      <div class="ipo-toolbar">
-        <input
-          id="searchInput"
-          class="search"
-          type="search"
-          placeholder="Company या symbol search करें..."
-        >
+
+      <!-- Dashboard Page -->
+      <div id="dashboardPage" class="page active">
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <small>Total IPOs</small>
+            <h2 id="totalIpos">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <small>Open IPOs</small>
+            <h2 id="openIpos">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <small>Upcoming IPOs</small>
+            <h2 id="upcomingIpos">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <small>Mainboard IPOs</small>
+            <h2 id="mainboardIpos">0</h2>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input
+            id="dashboardSearch"
+            class="search-input"
+            type="search"
+            placeholder="Search company or symbol..."
+          />
+        </div>
 
         <div class="tabs">
-          <button class="tab active" data-segment="mainboard">
+          <button
+            class="tab-button active"
+            data-segment="mainboard"
+          >
             Mainboard
           </button>
 
-          <button class="tab" data-segment="sme">
+          <button
+            class="tab-button"
+            data-segment="sme"
+          >
             SME
           </button>
         </div>
-      </div>
 
-      <div id="ipoGrid" class="ipo-grid">
-        <div class="loading">
-          Firebase से IPO data load हो रहा है...
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Price Band</th>
+                <th>Lot Size</th>
+                <th>Open Date</th>
+                <th>Close Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="dashboardRows">
+              <tr>
+                <td colspan="7" class="empty-row">
+                  Loading IPO data...
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-    </div>
+
+      <!-- All IPOs Page -->
+      <div id="iposPage" class="page">
+        <div class="content-card">
+          <h2>All IPOs</h2>
+          <br />
+
+          <div class="search-row">
+            <input
+              id="allIpoSearch"
+              class="search-input"
+              type="search"
+              placeholder="Search all IPOs..."
+            />
+          </div>
+
+          <div id="ipoCards" class="ipo-card-grid"></div>
+        </div>
+      </div>
+
+
+      <!-- Favorites Page -->
+      <div id="favoritesPage" class="page">
+        <div class="content-card">
+          <h2>My Favorite IPOs</h2>
+          <br />
+
+          <div id="favoriteCards" class="ipo-card-grid">
+            <p class="empty-row">
+              No favorites saved.
+            </p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Profile Page -->
+      <div id="profilePage" class="page">
+        <div class="content-card form-card">
+          <h2>My Profile</h2>
+          <br />
+
+          <form id="profileForm" class="profile-form">
+            <label>Full Name</label>
+            <input id="profileName" type="text" />
+
+            <label>Email</label>
+            <input id="profileEmail" type="email" disabled />
+
+            <label>Mobile Number</label>
+            <input id="profileMobile" type="text" />
+
+            <button class="primary-btn" type="submit">
+              Save Profile
+            </button>
+          </form>
+
+          <p id="profileMessage" class="success-message"></p>
+        </div>
+      </div>
+
+
+      <!-- Settings Page -->
+      <div id="settingsPage" class="page">
+        <div class="content-card settings-form">
+          <h2>Settings</h2>
+          <br />
+
+          <div class="setting-item">
+            <label>
+              <input id="alertCheckbox" type="checkbox" />
+              Receive IPO alerts
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <label>
+              <input id="darkModeCheckbox" type="checkbox" />
+              Enable dark mode
+            </label>
+          </div>
+
+          <br />
+
+          <button id="saveSettingsButton" class="primary-btn">
+            Save Settings
+          </button>
+
+          <p id="settingsMessage" class="success-message"></p>
+        </div>
+      </div>
+
+
+      <!-- About Page -->
+      <div id="aboutPage" class="page">
+        <div class="content-card">
+          <h2 id="aboutTitle">IPO Watcher</h2>
+          <br />
+
+          <p id="aboutDescription">
+            IPO Watcher is your complete solution for tracking and analyzing upcoming IPOs.
+          </p>
+
+          <ul id="featureList" class="app-info-list"></ul>
+
+          <p style="margin-top: 20px; color: #6b7280;">
+            <strong>Developer:</strong>
+            <span id="developerName">-</span>
+          </p>
+
+          <p style="margin-top: 10px; color: #6b7280;">
+            <strong>Version:</strong>
+            <span id="appVersion">-</span>
+          </p>
+
+          <p style="margin-top: 20px; color: #4f46e5;">
+            Track Every IPO, Every Time.
+          </p>
+        </div>
+      </div>
+
+    </main>
   </section>
 
 
-  <!-- Features -->
-  <section id="features" class="section">
-    <div class="container">
-
-      <div class="section-title">
-        <h2>IPO Watcher Features</h2>
-        <p>
-          IPO tracking के लिए simple और useful features।
-        </p>
-      </div>
-
-      <div class="features">
-
-        <div class="feature">
-          <div class="feature-icon">📊</div>
-          <h3>Real-Time IPO Tracking</h3>
-          <p>
-            Open, upcoming और listing IPOs की जानकारी realtime में देखें।
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">🏢</div>
-          <h3>Mainboard और SME</h3>
-          <p>
-            दोनों categories को अलग-अलग tabs में आसानी से explore करें।
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">📈</div>
-          <h3>Full IPO Details</h3>
-          <p>
-            Price band, lot size, issue size, rating, risk और recommendation।
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">⭐</div>
-          <h3>Favorites</h3>
-          <p>
-            Login करने के बाद अपने पसंदीदा IPOs को save करें।
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">🔔</div>
-          <h3>IPO Alerts</h3>
-          <p>
-            Important IPO dates और updates को track करने की सुविधा।
-          </p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">🔐</div>
-          <h3>Secure Dashboard</h3>
-          <p>
-            Login के बाद personalized profile और saved IPOs manage करें।
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- About -->
-  <section id="about" class="section">
-    <div class="container">
-
-      <div class="section-title">
-        <h2>About IPO Watcher</h2>
-
-        <p id="aboutText">
-          IPO Watcher is your complete solution for tracking and analyzing
-          upcoming Initial Public Offerings.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- CTA -->
-  <section class="cta">
-    <div class="container cta-inner">
-
-      <div>
-        <h2>Track IPOs Smarter</h2>
-        <p>
-          Dashboard, favorites और profile features के लिए login करें।
-        </p>
-      </div>
-
-      <a href="login.html" class="btn btn-primary">
-        Login Now
-      </a>
-    </div>
-  </section>
-
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-
-      <div class="footer-top">
-        <div class="footer-logo">
-          ◉ IPO Watcher
-        </div>
-
-        <div class="footer-links">
-          <a href="#home">Home</a>
-          <a href="#ipo-section">IPOs</a>
-          <a href="#features">Features</a>
-          <a href="login.html">Login</a>
-          <a href="register.html">Register</a>
-        </div>
-      </div>
-
-      <div class="copyright">
-        © 2026 IPO Watcher. Track Every IPO, Every Time.
-      </div>
-    </div>
-  </footer>
-
-
-  <!-- Full Details Modal -->
-  <div id="modalOverlay" class="modal-overlay hidden">
+  <!-- Details Modal -->
+  <div id="detailModal" class="modal-overlay hidden">
     <div class="modal">
 
       <div class="modal-header">
         <div>
           <h2 id="modalCompany">IPO Details</h2>
-          <p id="modalSymbol" style="color:#6b7280; margin-top:5px;"></p>
+          <p id="modalSymbol" style="color: #6b7280; margin-top: 5px;"></p>
         </div>
 
-        <button id="closeModal" class="close">
+        <button id="closeModal" class="close-modal">
           ×
         </button>
       </div>
@@ -964,135 +1017,63 @@
       <span id="modalStatus" class="status"></span>
 
       <div class="detail-grid">
-
-        <div class="detail">
+        <div class="detail-item">
           <small>IPO Type</small>
-          <strong id="modalIpoType">-</strong>
+          <strong id="modalType">-</strong>
         </div>
 
-        <div class="detail">
+        <div class="detail-item">
           <small>Price Band</small>
-          <strong id="modalPriceBand">-</strong>
+          <strong id="modalPrice">-</strong>
         </div>
 
-        <div class="detail">
-          <small>Price Range</small>
-          <strong id="modalPriceRange">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Face Value</small>
-          <strong id="modalFaceValue">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Issue Size</small>
-          <strong id="modalIssueSize">-</strong>
-        </div>
-
-        <div class="detail">
+        <div class="detail-item">
           <small>Lot Size</small>
-          <strong id="modalLotSize">-</strong>
+          <strong id="modalLot">-</strong>
         </div>
 
-        <div class="detail">
+        <div class="detail-item">
           <small>Minimum Investment</small>
           <strong id="modalInvestment">-</strong>
         </div>
 
-        <div class="detail">
+        <div class="detail-item">
           <small>Open Date</small>
-          <strong id="modalOpenDate">-</strong>
+          <strong id="modalOpen">-</strong>
         </div>
 
-        <div class="detail">
+        <div class="detail-item">
           <small>Close Date</small>
-          <strong id="modalCloseDate">-</strong>
+          <strong id="modalClose">-</strong>
         </div>
 
-        <div class="detail">
-          <small>Allotment Date</small>
-          <strong id="modalAllotment">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Refund Date</small>
-          <strong id="modalRefund">-</strong>
-        </div>
-
-        <div class="detail">
+        <div class="detail-item">
           <small>Listing Date</small>
           <strong id="modalListingDate">-</strong>
         </div>
 
-        <div class="detail">
+        <div class="detail-item">
           <small>Listing At</small>
           <strong id="modalListingAt">-</strong>
         </div>
 
-        <div class="detail">
-          <small>Apply Status</small>
-          <strong id="modalApplyStatus">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Rating</small>
-          <strong id="modalRating">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Fundamentals</small>
-          <strong id="modalFundamentals">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Growth</small>
-          <strong id="modalGrowth">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Management</small>
-          <strong id="modalManagement">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Risk</small>
-          <strong id="modalRisk">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Valuation</small>
-          <strong id="modalValuation">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>Sentiment</small>
-          <strong id="modalSentiment">-</strong>
-        </div>
-
-        <div class="detail">
-          <small>ROE/ROCE</small>
-          <strong id="modalRoe">-</strong>
-        </div>
-
-        <div class="detail">
+        <div class="detail-item">
           <small>Recommendation</small>
           <strong id="modalRecommendation">-</strong>
         </div>
-
       </div>
 
       <h3>About Company</h3>
-      <br>
+      <br />
 
-      <p id="modalAbout" class="about">
-        Company details available नहीं हैं।
+      <p id="modalAbout" class="detail-description">
+        No company description available.
       </p>
     </div>
   </div>
 
 
-  <!-- Firebase Realtime Database -->
+  <!-- Firebase Script -->
   <script type="module">
 
     import {
@@ -1101,16 +1082,28 @@
       "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
     import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut
+    } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    import {
       getDatabase,
       ref,
-      onValue,
-      get
+      get,
+      set,
+      update,
+      onValue
     } from
       "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 
     /*
-      Firebase Console से अपनी config यहां डालें।
+      यहां अपनी Firebase Console की Web App Config डालें
+      databaseURL जरूर डालें।
     */
 
     const firebaseConfig = {
@@ -1123,26 +1116,302 @@
       appId: "1:170472856544:web:0c1607f4128d9575df2985"
     };
 
-
     const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
     const database = getDatabase(firebaseApp);
 
+
     let allIpos = [];
-    let selectedSegment = "mainboard";
+    let currentSegment = "mainboard";
+    let currentUser = null;
+    let favoriteData = {};
+    let appInfo = {};
 
-    let masterData = {};
-    let detailData = {};
+
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+
+    const loginBox = document.getElementById("loginBox");
+    const registerBox = document.getElementById("registerBox");
+    const authMessage = document.getElementById("authMessage");
 
 
-    function mergeIpoData() {
+    /*
+      Login/Register toggle
+    */
 
-      const ids = new Set([
-        ...Object.keys(masterData),
-        ...Object.keys(detailData)
-      ]);
+    document
+      .getElementById("showRegister")
+      .addEventListener("click", () => {
+        loginBox.classList.add("hidden");
+        registerBox.classList.remove("hidden");
+        authMessage.textContent = "";
+      });
 
-      allIpos =
-        Array.from(ids).map((id) => {
+    document
+      .getElementById("showLogin")
+      .addEventListener("click", () => {
+        registerBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+        authMessage.textContent = "";
+      });
+
+
+    /*
+      Login
+    */
+
+    document
+      .getElementById("loginForm")
+      .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const email =
+          document.getElementById("loginEmail").value.trim();
+
+        const password =
+          document.getElementById("loginPassword").value;
+
+        try {
+          await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+
+          authMessage.textContent = "";
+
+        } catch (error) {
+          authMessage.textContent = getFirebaseError(error);
+        }
+      });
+
+
+    /*
+      Registration
+    */
+
+    document
+      .getElementById("registerForm")
+      .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const name =
+          document.getElementById("registerName").value.trim();
+
+        const mobile =
+          document.getElementById("registerMobile").value.trim();
+
+        const email =
+          document.getElementById("registerEmail").value.trim();
+
+        const password =
+          document.getElementById("registerPassword").value;
+
+        try {
+          const result =
+            await createUserWithEmailAndPassword(
+              auth,
+              email,
+              password
+            );
+
+          const uid = result.user.uid;
+
+          await set(
+            ref(database, "Users/" + uid),
+            {
+              uid: uid,
+              name: name,
+              email: email,
+              mobile: mobile,
+              mobileNumber: mobile,
+              createdAt: Date.now()
+            }
+          );
+
+          authMessage.textContent = "";
+
+        } catch (error) {
+          authMessage.textContent = getFirebaseError(error);
+        }
+      });
+
+
+    /*
+      Logout
+    */
+
+    document
+      .getElementById("logoutButton")
+      .addEventListener("click", () => {
+        signOut(auth);
+      });
+
+
+    /*
+      Authentication state
+    */
+
+    onAuthStateChanged(auth, async (user) => {
+
+      if (!user) {
+        currentUser = null;
+        authSection.classList.remove("hidden");
+        appSection.classList.add("hidden");
+        return;
+      }
+
+      currentUser = user;
+
+      authSection.classList.add("hidden");
+      appSection.classList.remove("hidden");
+
+      document.getElementById("userEmail").textContent =
+        user.email || "";
+
+      document.getElementById("profileEmail").value =
+        user.email || "";
+
+      await loadUserProfile(user.uid);
+      await loadFavorites(user.uid);
+      await loadAppInfo();
+      startRealtimeIpoListener();
+    });
+
+
+    /*
+      User profile load
+      Path: Users/{uid}
+    */
+
+    async function loadUserProfile(uid) {
+
+      try {
+        const snapshot =
+          await get(ref(database, "Users/" + uid));
+
+        if (!snapshot.exists()) {
+          return;
+        }
+
+        const userData = snapshot.val();
+
+        document.getElementById("profileName").value =
+          userData.name || "";
+
+        document.getElementById("profileEmail").value =
+          userData.email || currentUser.email || "";
+
+        document.getElementById("profileMobile").value =
+          userData.mobileNumber ||
+          userData.mobile ||
+          "";
+
+      } catch (error) {
+        console.error("User profile error:", error);
+      }
+    }
+
+
+    /*
+      App information load
+      Path: app_info
+    */
+
+    async function loadAppInfo() {
+
+      try {
+        const snapshot =
+          await get(ref(database, "app_info"));
+
+        if (!snapshot.exists()) {
+          return;
+        }
+
+        appInfo = snapshot.val();
+
+        document.getElementById("aboutTitle").textContent =
+          appInfo.website || "IPO Watcher";
+
+        document.getElementById("aboutDescription").textContent =
+          appInfo.about || "";
+
+        document.getElementById("developerName").textContent =
+          appInfo.developer || "-";
+
+        document.getElementById("appVersion").textContent =
+          appInfo.version || "-";
+
+        const featureList =
+          document.getElementById("featureList");
+
+        const features = appInfo.features || {};
+
+        featureList.innerHTML =
+          Object.values(features)
+            .map((feature) => `<li>${feature}</li>`)
+            .join("");
+
+      } catch (error) {
+        console.error("App info error:", error);
+      }
+    }
+
+
+    /*
+      Favorites load
+      Path: users_favorites/{uid}
+    */
+
+    async function loadFavorites(uid) {
+
+      try {
+        const snapshot =
+          await get(
+            ref(database, "users_favorites/" + uid)
+          );
+
+        favoriteData =
+          snapshot.exists() ? snapshot.val() : {};
+
+        renderFavorites();
+
+      } catch (error) {
+        console.error("Favorites error:", error);
+      }
+    }
+
+
+    /*
+      Realtime IPO listener
+      Data paths:
+      ipos_master
+      ipo_details
+    */
+
+    function startRealtimeIpoListener() {
+
+      const masterRef =
+        ref(database, "ipos_master");
+
+      const detailsRef =
+        ref(database, "ipo_details");
+
+      let masterData = {};
+      let detailData = {};
+
+      const renderMergedData = () => {
+
+        const ids = new Set([
+          ...Object.keys(masterData),
+          ...Object.keys(detailData)
+        ]);
+
+        allIpos = Array.from(ids).map((id) => {
+
           return {
             id: id,
             ...(masterData[id] || {}),
@@ -1150,52 +1419,203 @@
           };
         });
 
-      renderIpos();
-      renderPreview();
+        renderDashboard();
+        renderAllIpos();
+        renderFavorites();
+      };
+
+
+      onValue(masterRef, (snapshot) => {
+        masterData =
+          snapshot.exists() ? snapshot.val() : {};
+
+        renderMergedData();
+
+      }, (error) => {
+        console.error("ipos_master error:", error);
+      });
+
+
+      onValue(detailsRef, (snapshot) => {
+        detailData =
+          snapshot.exists() ? snapshot.val() : {};
+
+        renderMergedData();
+
+      }, (error) => {
+        console.error("ipo_details error:", error);
+      });
     }
 
 
     /*
-      Login से पहले IPO data load
+      Dashboard render
     */
 
-    onValue(
-      ref(database, "ipos_master"),
-      (snapshot) => {
-        masterData =
-          snapshot.exists() ? snapshot.val() : {};
-
-        mergeIpoData();
-      },
-      (error) => {
-        showDatabaseError(error);
-      }
-    );
-
-
-    onValue(
-      ref(database, "ipo_details"),
-      (snapshot) => {
-        detailData =
-          snapshot.exists() ? snapshot.val() : {};
-
-        mergeIpoData();
-      },
-      (error) => {
-        showDatabaseError(error);
-      }
-    );
-
-
-    /*
-      IPO cards render
-    */
-
-    function renderIpos() {
+    function renderDashboard() {
 
       const search =
         document
-          .getElementById("searchInput")
+          .getElementById("dashboardSearch")
+          .value
+          .toLowerCase()
+          .trim();
+
+      const filteredIpos =
+        allIpos.filter((ipo) => {
+
+          const type =
+            normalizeType(ipo.ipoType);
+
+          const company =
+            String(ipo.companyName || "").toLowerCase();
+
+          const symbol =
+            String(ipo.symbol || "").toLowerCase();
+
+          const matchesSegment =
+            currentSegment === "mainboard"
+              ? type === "mainboard"
+              : type === "sme";
+
+          const matchesSearch =
+            !search ||
+            company.includes(search) ||
+            symbol.includes(search);
+
+          return matchesSegment && matchesSearch;
+        });
+
+
+      document.getElementById("totalIpos").textContent =
+        allIpos.length;
+
+      document.getElementById("openIpos").textContent =
+        allIpos.filter((ipo) => {
+          return String(ipo.status || "").toLowerCase() === "open";
+        }).length;
+
+      document.getElementById("upcomingIpos").textContent =
+        allIpos.filter((ipo) => {
+          const status =
+            String(ipo.status || "").toLowerCase();
+
+          return status === "upcoming" ||
+                 status === "listing";
+        }).length;
+
+      document.getElementById("mainboardIpos").textContent =
+        allIpos.filter((ipo) => {
+          return normalizeType(ipo.ipoType) === "mainboard";
+        }).length;
+
+
+      const rows =
+        document.getElementById("dashboardRows");
+
+      if (filteredIpos.length === 0) {
+
+        rows.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-row">
+              No IPO data found.
+            </td>
+          </tr>
+        `;
+
+        return;
+      }
+
+
+      rows.innerHTML =
+        filteredIpos.map((ipo) => {
+
+          const isFavorite =
+            Boolean(
+              currentUser &&
+              favoriteData &&
+              favoriteData[ipo.id]
+            );
+
+          return `
+            <tr>
+              <td>
+                <div class="company-name">
+                  ${escapeHtml(ipo.companyName || "-")}
+                </div>
+
+                <div class="symbol">
+                  ${escapeHtml(ipo.symbol || "")}
+                </div>
+              </td>
+
+              <td>
+                ${escapeHtml(
+                  ipo.priceBand ||
+                  ipo.priceRange ||
+                  "-"
+                )}
+              </td>
+
+              <td>
+                ${escapeHtml(ipo.lotSize || "-")}
+              </td>
+
+              <td>
+                ${escapeHtml(
+                  ipo.openDate ||
+                  ipo.startBidding ||
+                  ipo.scheduleOpenDate ||
+                  "-"
+                )}
+              </td>
+
+              <td>
+                ${escapeHtml(
+                  ipo.endBidding ||
+                  ipo.scheduleCloseDate ||
+                  "-"
+                )}
+              </td>
+
+              <td>
+                <span class="status ${getStatusClass(ipo.status)}">
+                  ${escapeHtml(ipo.status || "-")}
+                </span>
+              </td>
+
+              <td>
+                <button
+                  class="details-button"
+                  data-detail-id="${ipo.id}"
+                >
+                  Details
+                </button>
+
+                <button
+                  class="favorite-button ${isFavorite ? "saved" : ""}"
+                  data-favorite-id="${ipo.id}"
+                >
+                  ${isFavorite ? "★ Saved" : "☆ Save"}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+      addRowButtonEvents();
+    }
+
+
+    /*
+      All IPO cards
+    */
+
+    function renderAllIpos() {
+
+      const search =
+        document
+          .getElementById("allIpoSearch")
           .value
           .toLowerCase()
           .trim();
@@ -1203,39 +1623,24 @@
       const result =
         allIpos.filter((ipo) => {
 
-          const type =
-            normalize(ipo.ipoType);
-
           const company =
-            String(ipo.companyName || "")
-              .toLowerCase();
+            String(ipo.companyName || "").toLowerCase();
 
           const symbol =
-            String(ipo.symbol || "")
-              .toLowerCase();
+            String(ipo.symbol || "").toLowerCase();
 
-          const segmentMatch =
-            selectedSegment === "mainboard"
-              ? type === "mainboard"
-              : type === "sme";
-
-          const searchMatch =
-            !search ||
+          return !search ||
             company.includes(search) ||
             symbol.includes(search);
-
-          return segmentMatch && searchMatch;
         });
 
 
       const container =
-        document.getElementById("ipoGrid");
+        document.getElementById("ipoCards");
 
       if (result.length === 0) {
         container.innerHTML =
-          `<div class="empty">
-             इस category में कोई IPO नहीं मिला।
-           </div>`;
+          `<p class="empty-row">No IPO data found.</p>`;
         return;
       }
 
@@ -1243,165 +1648,182 @@
       container.innerHTML =
         result.map((ipo) => {
 
+          const isFavorite =
+            Boolean(
+              currentUser &&
+              favoriteData &&
+              favoriteData[ipo.id]
+            );
+
           return `
-            <article class="ipo-card">
-              <h3>${safe(ipo.companyName || "-")}</h3>
+            <div class="ipo-card">
+              <h3>${escapeHtml(ipo.companyName || "-")}</h3>
 
-              <div class="ipo-symbol">
-                ${safe(ipo.symbol || "")}
-              </div>
+              <p>
+                <strong>Type:</strong>
+                ${escapeHtml(ipo.ipoType || "-")}
+              </p>
 
-              <div class="ipo-info">
-
-                <div class="info-item">
-                  <small>Price Band</small>
-                  <strong>
-                    ${safe(
-                      ipo.priceBand ||
-                      ipo.priceRange ||
-                      "-"
-                    )}
-                  </strong>
-                </div>
-
-                <div class="info-item">
-                  <small>Lot Size</small>
-                  <strong>
-                    ${safe(ipo.lotSize || "-")}
-                  </strong>
-                </div>
-
-                <div class="info-item">
-                  <small>Open Date</small>
-                  <strong>
-                    ${safe(
-                      ipo.openDate ||
-                      ipo.startBidding ||
-                      "-"
-                    )}
-                  </strong>
-                </div>
-
-                <div class="info-item">
-                  <small>Close Date</small>
-                  <strong>
-                    ${safe(
-                      ipo.endBidding ||
-                      ipo.scheduleCloseDate ||
-                      "-"
-                    )}
-                  </strong>
-                </div>
-
-                <div class="info-item">
-                  <small>Issue Size</small>
-                  <strong>
-                    ${safe(ipo.issueSize || "-")}
-                  </strong>
-                </div>
-
-                <div class="info-item">
-                  <small>Min Investment</small>
-                  <strong>
-                    ${safe(ipo.minInvestment || "-")}
-                  </strong>
-                </div>
-
-              </div>
-
-              <div class="ipo-footer">
-                <span class="status ${statusClass(ipo.status)}">
-                  ${safe(ipo.status || "-")}
-                </span>
-
-                <button
-                  class="details-button"
-                  data-details="${ipo.id}">
-                  Full Details
-                </button>
-              </div>
-            </article>
-          `;
-        }).join("");
-
-
-      document
-        .querySelectorAll("[data-details]")
-        .forEach((button) => {
-
-          button.onclick = () => {
-            openDetails(button.dataset.details);
-          };
-        });
-    }
-
-
-    /*
-      Hero preview
-    */
-
-    function renderPreview() {
-
-      const total =
-        allIpos.length;
-
-      const open =
-        allIpos.filter((ipo) => {
-          return normalize(ipo.status) === "open";
-        }).length;
-
-      const sme =
-        allIpos.filter((ipo) => {
-          return normalize(ipo.ipoType) === "sme";
-        }).length;
-
-      document.getElementById("heroTotal").textContent =
-        total;
-
-      document.getElementById("heroOpen").textContent =
-        open;
-
-      document.getElementById("heroSme").textContent =
-        sme;
-
-
-      const preview =
-        allIpos.slice(0, 3);
-
-      const container =
-        document.getElementById("previewRows");
-
-      if (preview.length === 0) {
-        container.innerHTML =
-          `<div class="preview-row">
-             <span>No data</span>
-             <span>-</span>
-             <span>-</span>
-           </div>`;
-        return;
-      }
-
-      container.innerHTML =
-        preview.map((ipo) => {
-          return `
-            <div class="preview-row">
-              <span>${safe(ipo.companyName || "-")}</span>
-              <span>
-                ${safe(
+              <p>
+                <strong>Price:</strong>
+                ${escapeHtml(
                   ipo.priceBand ||
                   ipo.priceRange ||
                   "-"
                 )}
-              </span>
-              <span>${safe(ipo.status || "-")}</span>
+              </p>
+
+              <p>
+                <strong>Open:</strong>
+                ${escapeHtml(
+                  ipo.openDate ||
+                  ipo.startBidding ||
+                  "-"
+                )}
+              </p>
+
+              <p>
+                <strong>Status:</strong>
+                <span class="status ${getStatusClass(ipo.status)}">
+                  ${escapeHtml(ipo.status || "-")}
+                </span>
+              </p>
+
+              <div class="card-actions">
+                <button
+                  class="details-button"
+                  data-detail-id="${ipo.id}"
+                >
+                  Details
+                </button>
+
+                <button
+                  class="favorite-button ${isFavorite ? "saved" : ""}"
+                  data-favorite-id="${ipo.id}"
+                >
+                  ${isFavorite ? "★ Saved" : "☆ Save"}
+                </button>
+              </div>
             </div>
           `;
         }).join("");
+
+      addCardButtonEvents();
     }
 
 
     /*
-      Full IPO details modal
+      Favorites render
+    */
+
+    function renderFavorites() {
+
+      const container =
+        document.getElementById("favoriteCards");
+
+      const favorites =
+        Object.keys(favoriteData || {});
+
+      if (favorites.length === 0) {
+        container.innerHTML =
+          `<p class="empty-row">No favorites saved.</p>`;
+        return;
+      }
+
+      const favoriteIpos =
+        allIpos.filter((ipo) => {
+          return favoriteData[ipo.id];
+        });
+
+      if (favoriteIpos.length === 0) {
+        container.innerHTML =
+          `<p class="empty-row">No favorites saved.</p>`;
+        return;
+      }
+
+
+      container.innerHTML =
+        favoriteIpos.map((ipo) => {
+
+          return `
+            <div class="ipo-card">
+              <h3>${escapeHtml(ipo.companyName || "-")}</h3>
+
+              <p>
+                ${escapeHtml(ipo.ipoType || "-")}
+              </p>
+
+              <p>
+                ${escapeHtml(
+                  ipo.priceBand ||
+                  ipo.priceRange ||
+                  "-"
+                )}
+              </p>
+
+              <p>
+                <span class="status ${getStatusClass(ipo.status)}">
+                  ${escapeHtml(ipo.status || "-")}
+                </span>
+              </p>
+
+              <div class="card-actions">
+                <button
+                  class="details-button"
+                  data-detail-id="${ipo.id}"
+                >
+                  Details
+                </button>
+
+                <button
+                  class="favorite-button saved"
+                  data-favorite-id="${ipo.id}"
+                >
+                  ★ Remove
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      addCardButtonEvents();
+    }
+
+
+    /*
+      Details button events
+    */
+
+    function addRowButtonEvents() {
+
+      document
+        .querySelectorAll("[data-detail-id]")
+        .forEach((button) => {
+
+          button.addEventListener("click", () => {
+            openDetails(button.dataset.detailId);
+          });
+        });
+
+
+      document
+        .querySelectorAll("[data-favorite-id]")
+        .forEach((button) => {
+
+          button.addEventListener("click", () => {
+            toggleFavorite(button.dataset.favoriteId);
+          });
+        });
+    }
+
+
+    function addCardButtonEvents() {
+      addRowButtonEvents();
+    }
+
+
+    /*
+      Open details modal
     */
 
     function openDetails(id) {
@@ -1409,9 +1831,7 @@
       const ipo =
         allIpos.find((item) => item.id === id);
 
-      if (!ipo) {
-        return;
-      }
+      if (!ipo) return;
 
       document.getElementById("modalCompany").textContent =
         ipo.companyName || "-";
@@ -1419,49 +1839,39 @@
       document.getElementById("modalSymbol").textContent =
         ipo.symbol || "";
 
-      document.getElementById("modalStatus").textContent =
+      const modalStatus =
+        document.getElementById("modalStatus");
+
+      modalStatus.textContent =
         ipo.status || "-";
 
-      document.getElementById("modalStatus").className =
-        "status " + statusClass(ipo.status);
+      modalStatus.className =
+        "status " + getStatusClass(ipo.status);
 
-      document.getElementById("modalIpoType").textContent =
+      document.getElementById("modalType").textContent =
         ipo.ipoType || "-";
 
-      document.getElementById("modalPriceBand").textContent =
-        ipo.priceBand || "-";
+      document.getElementById("modalPrice").textContent =
+        ipo.priceBand ||
+        ipo.priceRange ||
+        "-";
 
-      document.getElementById("modalPriceRange").textContent =
-        ipo.priceRange || "-";
-
-      document.getElementById("modalFaceValue").textContent =
-        ipo.faceValue || "-";
-
-      document.getElementById("modalIssueSize").textContent =
-        ipo.issueSize || "-";
-
-      document.getElementById("modalLotSize").textContent =
+      document.getElementById("modalLot").textContent =
         ipo.lotSize || "-";
 
       document.getElementById("modalInvestment").textContent =
         ipo.minInvestment || "-";
 
-      document.getElementById("modalOpenDate").textContent =
+      document.getElementById("modalOpen").textContent =
         ipo.openDate ||
         ipo.startBidding ||
         ipo.scheduleOpenDate ||
         "-";
 
-      document.getElementById("modalCloseDate").textContent =
+      document.getElementById("modalClose").textContent =
         ipo.endBidding ||
         ipo.scheduleCloseDate ||
         "-";
-
-      document.getElementById("modalAllotment").textContent =
-        ipo.scheduleAllotment || "-";
-
-      document.getElementById("modalRefund").textContent =
-        ipo.scheduleRefund || "-";
 
       document.getElementById("modalListingDate").textContent =
         ipo.listingDate ||
@@ -1471,74 +1881,181 @@
       document.getElementById("modalListingAt").textContent =
         ipo.listingAt || "-";
 
-      document.getElementById("modalApplyStatus").textContent =
-        ipo.applyStatus || "-";
-
-      document.getElementById("modalRating").textContent =
-        ipo.ratingStars ||
-        ipo.rating ||
-        "-";
-
-      document.getElementById("modalFundamentals").textContent =
-        ipo.fundamentals || "-";
-
-      document.getElementById("modalGrowth").textContent =
-        ipo.growth || "-";
-
-      document.getElementById("modalManagement").textContent =
-        ipo.management || "-";
-
-      document.getElementById("modalRisk").textContent =
-        ipo.risk || "-";
-
-      document.getElementById("modalValuation").textContent =
-        ipo.valuation || "-";
-
-      document.getElementById("modalSentiment").textContent =
-        ipo.sentiment || "-";
-
-      document.getElementById("modalRoe").textContent =
-        ipo.roeRoceStars || "-";
-
       document.getElementById("modalRecommendation").textContent =
         ipo.recommendation || "-";
 
       document.getElementById("modalAbout").textContent =
-        ipo.aboutCompany ||
-        "Company details available नहीं हैं।";
+        ipo.aboutCompany || "No company description available.";
 
       document
-        .getElementById("modalOverlay")
+        .getElementById("detailModal")
         .classList.remove("hidden");
     }
 
 
-    document.getElementById("closeModal").onclick = () => {
-      document
-        .getElementById("modalOverlay")
-        .classList.add("hidden");
-    };
+    document
+      .getElementById("closeModal")
+      .addEventListener("click", () => {
+        document
+          .getElementById("detailModal")
+          .classList.add("hidden");
+      });
 
-    document.getElementById("modalOverlay").onclick = (event) => {
-      if (event.target.id === "modalOverlay") {
-        event.currentTarget.classList.add("hidden");
-      }
-    };
+
+    document
+      .getElementById("detailModal")
+      .addEventListener("click", (event) => {
+
+        if (event.target.id === "detailModal") {
+          event.currentTarget.classList.add("hidden");
+        }
+      });
 
 
     /*
-      Search और tabs
+      Favorite save/remove
+      Path: users_favorites/{uid}/{ipoId}
+    */
+
+    async function toggleFavorite(id) {
+
+      if (!currentUser) {
+        alert("Please login first.");
+        return;
+      }
+
+      const ipo =
+        allIpos.find((item) => item.id === id);
+
+      if (!ipo) return;
+
+      const favoriteRef =
+        ref(
+          database,
+          "users_favorites/" +
+          currentUser.uid +
+          "/" +
+          id
+        );
+
+
+      if (favoriteData[id]) {
+
+        await set(favoriteRef, null);
+        delete favoriteData[id];
+
+      } else {
+
+        const favoriteObject = {
+          ipoId: id,
+          companyName: ipo.companyName || "",
+          ipoType: ipo.ipoType || "",
+          priceBand: ipo.priceBand || ipo.priceRange || "",
+          dateRange: ipo.dateRange || "",
+          openDate: ipo.openDate || ipo.startBidding || "",
+          endBidding: ipo.endBidding || "",
+          listingDate: ipo.listingDate || "",
+          listingAt: ipo.listingAt || "",
+          status: ipo.status || "",
+          rating: ipo.rating || null,
+          applyStatus: ipo.applyStatus || ""
+        };
+
+        await set(favoriteRef, favoriteObject);
+        favoriteData[id] = favoriteObject;
+      }
+
+      renderDashboard();
+      renderAllIpos();
+      renderFavorites();
+    }
+
+
+    /*
+      Save profile
     */
 
     document
-      .getElementById("searchInput")
-      .addEventListener("input", renderIpos);
+      .getElementById("profileForm")
+      .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (!currentUser) return;
+
+        const name =
+          document.getElementById("profileName").value.trim();
+
+        const mobile =
+          document.getElementById("profileMobile").value.trim();
+
+        await update(
+          ref(database, "Users/" + currentUser.uid),
+          {
+            uid: currentUser.uid,
+            name: name,
+            email: currentUser.email,
+            mobile: mobile,
+            mobileNumber: mobile
+          }
+        );
+
+        document.getElementById("profileMessage").textContent =
+          "Profile successfully updated.";
+      });
+
+
+    /*
+      Save settings
+    */
+
+    document
+      .getElementById("saveSettingsButton")
+      .addEventListener("click", async () => {
+
+        if (!currentUser) return;
+
+        const alerts =
+          document.getElementById("alertCheckbox").checked;
+
+        const darkMode =
+          document.getElementById("darkModeCheckbox").checked;
+
+        await update(
+          ref(database, "Users/" + currentUser.uid),
+          {
+            alerts: alerts,
+            darkMode: darkMode
+          }
+        );
+
+        document.getElementById("settingsMessage").textContent =
+          "Settings successfully saved.";
+      });
+
+
+    /*
+      Search
+    */
+
+    document
+      .getElementById("dashboardSearch")
+      .addEventListener("input", renderDashboard);
+
+    document
+      .getElementById("allIpoSearch")
+      .addEventListener("input", renderAllIpos);
+
+
+    /*
+      Mainboard/SME tabs
+    */
 
     document
       .querySelectorAll("[data-segment]")
       .forEach((button) => {
 
-        button.onclick = () => {
+        button.addEventListener("click", () => {
 
           document
             .querySelectorAll("[data-segment]")
@@ -1548,77 +2065,91 @@
 
           button.classList.add("active");
 
-          selectedSegment =
+          currentSegment =
             button.dataset.segment;
 
-          renderIpos();
-        };
+          renderDashboard();
+        });
       });
 
 
     /*
-      Mobile menu
+      Page navigation
     */
 
     document
-      .getElementById("mobileButton")
-      .onclick = () => {
-        document
-          .getElementById("navInner")
-          .classList.toggle("open");
-      };
+      .querySelectorAll("[data-page]")
+      .forEach((button) => {
 
+        button.addEventListener("click", () => {
 
-    /*
-      app_info load
-    */
+          const page =
+            button.dataset.page;
 
-    get(ref(database, "app_info"))
-      .then((snapshot) => {
+          document
+            .querySelectorAll(".nav-button")
+            .forEach((item) => {
+              item.classList.remove("active");
+            });
 
-        if (snapshot.exists()) {
-          const data = snapshot.val();
+          button.classList.add("active");
 
-          document.getElementById("aboutText")
+          document
+            .querySelectorAll(".page")
+            .forEach((item) => {
+              item.classList.remove("active");
+            });
+
+          document
+            .getElementById(page + "Page")
+            .classList.add("active");
+
+          document
+            .getElementById("pageTitle")
             .textContent =
-            data.about || "";
-        }
-      })
-      .catch((error) => {
-        console.log("App info error:", error);
+              page.charAt(0).toUpperCase() +
+              page.slice(1);
+        });
       });
 
 
-    function normalize(value) {
-      return String(value || "")
+    /*
+      Utility functions
+    */
+
+    function normalizeType(type) {
+
+      return String(type || "")
         .toLowerCase()
         .replace(/\s/g, "");
     }
 
-    function statusClass(value) {
 
-      const status =
-        normalize(value);
+    function getStatusClass(status) {
 
-      if (status === "open") {
-        return "open";
+      const value =
+        String(status || "").toLowerCase();
+
+      if (value === "open") {
+        return "status-open";
       }
 
       if (
-        status === "upcoming" ||
-        status === "listing"
+        value === "upcoming" ||
+        value === "listing"
       ) {
-        return "upcoming";
+        return "status-upcoming";
       }
 
-      if (status === "closed") {
-        return "closed";
+      if (value === "closed") {
+        return "status-closed";
       }
 
-      return "upcoming";
+      return "status-upcoming";
     }
 
-    function safe(value) {
+
+    function escapeHtml(value) {
 
       return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -1628,15 +2159,33 @@
         .replaceAll("'", "&#039;");
     }
 
-    function showDatabaseError(error) {
 
-      console.log("Database error:", error);
+    function getFirebaseError(error) {
 
-      document.getElementById("ipoGrid").innerHTML =
-        `<div class="empty">
-          IPO data load नहीं हो सका।
-          Firebase config और Realtime Database rules check करें।
-        </div>`;
+      const code =
+        error?.code || "";
+
+      if (code.includes("auth/invalid-credential")) {
+        return "Email या password गलत है.";
+      }
+
+      if (code.includes("auth/email-already-in-use")) {
+        return "यह email पहले से registered है.";
+      }
+
+      if (code.includes("auth/weak-password")) {
+        return "Password कम से कम 6 characters का रखें.";
+      }
+
+      if (code.includes("auth/invalid-email")) {
+        return "Email address सही नहीं है.";
+      }
+
+      if (code.includes("permission-denied")) {
+        return "Database permission denied.";
+      }
+
+      return error.message || "कुछ गलत हो गया.";
     }
 
   </script>
